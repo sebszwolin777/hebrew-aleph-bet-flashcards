@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hebrew Aleph-Bet Flashcards</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aleph-Bet">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --surface-0: #f7f6f3;
+    --surface-1: #efeee9;
+    --surface-2: #ffffff;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6a64;
+    --text-muted: #9b9a92;
+    --border: #ddd9d0;
+    --border-strong: #b8b4a8;
+    --accent-fill: #378add;
+    --success-text: #0f6e56;
+    --warning-text: #854f0b;
+    --radius: 8px;
+  }
+  :root[data-mode="dark"] {
+    --surface-0: #191917;
+    --surface-1: #232220;
+    --surface-2: #2c2b28;
+    --text-primary: #f1efe8;
+    --text-secondary: #b4b2a9;
+    --text-muted: #888780;
+    --border: #444441;
+    --border-strong: #5f5e5a;
+    --accent-fill: #378add;
+    --success-text: #5dcaa5;
+    --warning-text: #fac775;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-mode="light"]) {
+      --surface-0: #191917;
+      --surface-1: #232220;
+      --surface-2: #2c2b28;
+      --text-primary: #f1efe8;
+      --text-secondary: #b4b2a9;
+      --text-muted: #888780;
+      --border: #444441;
+      --border-strong: #5f5e5a;
+      --accent-fill: #378add;
+      --success-text: #5dcaa5;
+      --warning-text: #fac775;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--surface-0);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 24px 16px 60px;
+    display: flex;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  #app { width: 100%; max-width: 480px; }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+  button:hover { background: var(--surface-1); }
+  button:active { transform: scale(0.98); }
+  h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  @font-face {
+    font-family: 'HerodianIsaiah';
+    src: url(data:font/ttf;base64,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AGYAbwBuAHQAIABpAG4AdABvACAAdABoAGUAIABkAG8AYwB1AG0AZQBuAHQALAAgAHQAaABpAHMAIABmAG8AbgB0ACAAZABvAGUAcwAgAG4AbwB0ACAAYgB5ACAAaQB0AHMAZQBsAGYAIABjAGEAdQBzAGUAIAB0AGgAZQAgAHIAZQBzAHUAbAB0AGkAbgBnACAAZABvAGMAdQBtAGUAbgB0ACAAdABvACAAYgBlACAAYwBvAHYAZQByAGUAZAAgAGIAeQAgAHQAaABlACAARwBOAFUAIABHAGUAbgBlAHIAYQBsACAAUAB1AGIAbABpAGMAIABMAGkAYwBlAG4AcwBlAC4AIABUAGgAaQBzACAAZQB4AGMAZQBwAHQAaQBvAG4AIABkAG8AZQBzACAAbgBvAHQAIABoAG8AdwBlAHYAZQByACAAaQBuAHYAYQBsAGkAZABhAHQAZQAgAGEAbgB5ACAAbwB0AGgAZQByACAAcgBlAGEAcwBvAG4AcwAgAHcAaAB5ACAAdABoAGUAIABkAG8AYwB1AG0AZQBuAHQAIABtAGkAZwBoAHQAIABiAGUAIABjAG8AdgBlAHIAZQBkACAAYgB5ACAAdABoAGUAIABHAE4AVQAgAEcAZQBuAGUAcgBhAGwAIABQAHUAYgBsAGkAYwAgAEwAaQBjAGUAbgBzAGUALgAgAEkAZgAgAHkAbwB1ACAAbQBvAGQAaQBmAHkAIAB0AGgAaQBzACAAZgBvAG4AdAAsACAAeQBvAHUAIABtAGEAeQAgAGUAeAB0AGUAbgBkACAAdABoAGkAcwAgAGUAeABjAGUAcAB0AGkAbwBuACAAdABvACAAeQBvAHUAcgAgAHYAZQByAHMAaQBvAG4AIABvAGYAIAB0AGgAZQAgAGYAbwBuAHQALAAgAGIAdQB0ACAAeQBvAHUAIABhAHIAZQAgAG4AbwB0ACAAbwBiAGwAaQBnAGEAdABlAGQAIAB0AG8AIABkAG8AIABzAG8ALgAgAEkAZgAgAHkAbwB1ACAAZABvACAAbgBvAHQAIAB3AGkAcwBoACAAdABvACAAZABvACAAcwBvACwAIABkAGUAbABlAHQAZQAgAHQAaABpAHMAIABlAHgAYwBlAHAAdABpAG8AbgAgAHMAdABhAHQAZQBtAGUAbgB0ACAAZgByAG8AbQAgAHkAbwB1AHIAIAB2AGUAcgBzAGkAbwBuAC4AIAAKAAoACgAAQ3JlYXRlZCBieSBZb3JhbSBHbmF0IHdpdGggRm9udEZvcmdlIDEuMCAoaHR0cDovL2ZvbnRmb3JnZS5zZi5uZXQpCgpDb3B5cmlnaHQgLjIwMDcgYnkgWW9yYW0gR25hdAooeW9yYW0uZ25hdEBnbWFpbC5jb20pLiAKCkRpc3RyaWJ1dGVkIHVuZGVyIHRoZSB0ZXJtcyBvZiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSB2ZXJzaW9uIDIoaHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzL2dwbC5odG1sKS4KCkFzIGEgc3BlY2lhbCBleGNlcHRpb24sIGlmIHlvdSBjcmVhdGUgYSBkb2N1bWVudCB3aGljaCB1c2VzIHRoaXMgZm9udCwgYW5kIGVtYmVkIHRoaXMgZm9udCBvciB1bmFsdGVyZWQgcG9ydGlvbnMgb2YgdGhpcyBmb250IGludG8gdGhlIGRvY3VtZW50LCB0aGlzIGZvbnQgZG9lcyBub3QgYnkgaXRzZWxmIGNhdXNlIHRoZSByZXN1bHRpbmcgZG9jdW1lbnQgdG8gYmUgY292ZXJlZCBieSB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UuIFRoaXMgZXhjZXB0aW9uIGRvZXMgbm90IGhvd2V2ZXIgaW52YWxpZGF0ZSBhbnkgb3RoZXIgcmVhc29ucyB3aHkgdGhlIGRvY3VtZW50IG1pZ2h0IGJlIGNvdmVyZWQgYnkgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlLiBJZiB5b3UgbW9kaWZ5IHRoaXMgZm9udCwgeW91IG1heSBleHRlbmQgdGhpcyBleGNlcHRpb24gdG8geW91ciB2ZXJzaW9uIG9mIHRoZSBmb250LCBidXQgeW91IGFyZSBub3Qgb2JsaWdhdGVkIHRvIGRvIHNvLiBJZiB5b3UgZG8gbm90IHdpc2ggdG8gZG8gc28sIGRlbGV0ZSB0aGlzIGV4Y2VwdGlvbiBzdGF0ZW1lbnQgZnJvbSB5b3VyIHZlcnNpb24uIAoKCgAASABlAGIAcgBlAHcAIABTAHEAdQBhAHIAZQAgAEkAcwBhAGkAYQBoAABIZWJyZXcgU3F1YXJlIElzYWlhaAAAUwBxAHUAYQByAGUALQBJAHMAYQBpAGEAaAAAU3F1YXJlLUlzYWlhaAAARgBvAG4AdABGAG8AcgBnAGUAIAAyAC4AMAAgADoAIABIAGUAYgByAGUAdwAgAFMAcQB1AGEAcgBlACAASQBzAGEAaQBhAGgAIAA6ACAAMgAxAC0AMwAtADIAMAAxADAAAEZvbnRGb3JnZSAyLjAgOiBIZWJyZXcgU3F1YXJlIElzYWlhaCA6IDIxLTMtMjAxMAAASABlAGIAcgBlAHcAIABTAHEAdQBhAHIAZQAgAEkAcwBhAGkAYQBoAABIZWJyZXcgU3F1YXJlIElzYWlhaAAAVgBlAHIAcwBpAG8AbgAgADAALgAwADUALQAxACAAAFZlcnNpb24gMC4wNS0xIAAASABlAGIAcgBlAHcALQBTAHEAdQBhAHIAZQAtAEkAcwBhAGkAYQBoAABIZWJyZXctU3F1YXJlLUlzYWlhaAAAAAACAAAAAAAA/8IAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAEoAAAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHgAfACAAIQAiACMAPgA/AEAAQQBCAEMAXgBfAGAAYQECAQMBBAEFAQYBBwEIAQkBCgELAQwBDQEOAQ8BEAERARIBEwEUARUBFgEXARgBGQEaARsBHAEdCWFmaWk1NzY2NAlhZmlpNTc2NjUJYWZpaTU3NjY2CWFmaWk1NzY2NwlhZmlpNTc2NjgJYWZpaTU3NjY5CWFmaWk1NzY3MAlhZmlpNTc2NzEJYWZpaTU3NjcyCWFmaWk1NzY3MwlhZmlpNTc2NzQJYWZpaTU3Njc1CWFmaWk1NzY3NglhZmlpNTc2NzcJYWZpaTU3Njc4CWFmaWk1NzY3OQlhZmlpNTc2ODAJYWZpaTU3NjgxCWFmaWk1NzY4MglhZmlpNTc2ODMJYWZpaTU3Njg0CWFmaWk1NzY4NQlhZmlpNTc2ODYJYWZpaTU3Njg3CWFmaWk1NzY4OAlhZmlpNTc2ODkJYWZpaTU3NjkwB3VuaTIwMDkAAAADAAgAAAAQAAH//wADAAAAAQAAAADGZbfKAAAAAMF6cZIAAAAAx8ZDXw==) format('truetype');
+    font-display: swap;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
+    <h1>Hebrew Aleph-Bet flashcards</h1>
+    <button id="theme-toggle" aria-label="Toggle light or dark mode" style="width:36px; height:36px; padding:0; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px;">&#9788;</button>
+  </div>
+  <div id="app-root"></div>
+</div>
+<script>
+const LETTERS = [
+  { name: "Aleph", modern: "א", paleo: "𐤀", translit: "Aleph", sound: "Silent / glottal stop", ipa: "ʔ", gematria: 1, word: "אָב", wordTranslit: "av", wordMeaning: "father", pictograph: "Ox / ox head", pictographConfidence: "solid", pictographNote: "The name Aleph itself is the Hebrew word for ox. The early Phoenician letterform is widely thought to depict an ox head in profile.", pron: { modern: "Silent (glottal stop)", ashkenazi: "Silent (glottal stop)", sephardi: "Silent (glottal stop)", differs: false } },
+  { name: "Bet", modern: "ב", paleo: "𐤁", translit: "Bet / Vet", sound: "\"b\" (with dagesh) or \"v\" (without)", ipa: "b / v", gematria: 2, word: "בַּיִת", wordTranslit: "bayit", wordMeaning: "house", pictograph: "House / tent floor plan", pictographConfidence: "solid", pictographNote: "Bet is the Hebrew word for house. The Phoenician glyph's angular shape is commonly read as a simplified floor plan or tent outline.", pron: { modern: "\"b\" with dagesh, \"v\" without", ashkenazi: "\"b\" with dagesh, \"v\" without (same pattern)", sephardi: "\"b\" with dagesh, \"v\" without (same pattern)", differs: false } },
+  { name: "Gimel", modern: "ג", paleo: "𐤂", translit: "Gimel", sound: "\"g\" as in \"go\"", ipa: "g", gematria: 3, word: "גָּדוֹל", wordTranslit: "gadol", wordMeaning: "great / big", pictograph: "Camel (or foot/throwing stick)", pictographConfidence: "contested", pictographNote: "Often linked to gamal, \"camel,\" but the letterform looks more like a foot or angled stick, so some scholars argue for a different original picture.", pron: { modern: "\"g\" as in \"go\"", ashkenazi: "\"g\" as in \"go\"", sephardi: "\"g\" as in \"go\" (some Mizrahi communities historically used a softer \"gh\" without dagesh)", differs: false } },
+  { name: "Dalet", modern: "ד", paleo: "𐤃", translit: "Dalet", sound: "\"d\" as in \"door\"", ipa: "d", gematria: 4, word: "דָּבָר", wordTranslit: "davar", wordMeaning: "word / thing", pictograph: "Door", pictographConfidence: "solid", pictographNote: "Dalet is closely associated with the Hebrew word for door (delet), and the triangular Phoenician shape is often read as a door or tent flap.", pron: { modern: "\"d\" as in \"door\"", ashkenazi: "\"d\" as in \"door\"", sephardi: "Often a soft dental \"d\" (tongue closer to teeth)", differs: false } },
+  { name: "He", modern: "ה", paleo: "𐤄", translit: "He", sound: "\"h\" as in \"house\"", ipa: "h", gematria: 5, word: "הַר", wordTranslit: "har", wordMeaning: "mountain", pictograph: "Man with arms raised (or window)", pictographConfidence: "contested", pictographNote: "Traditionally linked to a figure calling out or rejoicing, but the exact original picture is debated among paleographers.", pron: { modern: "\"h\" as in \"house\"", ashkenazi: "\"h\" as in \"house\" (often dropped at word end)", sephardi: "\"h\" as in \"house\"", differs: false } },
+  { name: "Vav", modern: "ו", paleo: "𐤅", translit: "Vav", sound: "\"v\" as in \"victory\" (or \"o\"/\"u\" as a vowel letter)", ipa: "v", gematria: 6, word: "וָו", wordTranslit: "vav", wordMeaning: "hook", pictograph: "Hook or tent peg", pictographConfidence: "solid", pictographNote: "Vav itself means hook or peg in Hebrew, and the simple vertical Phoenician stroke matches that shape well.", pron: { modern: "\"v\" as in \"victory\"", ashkenazi: "\"v\" as in \"victory\" (older Western Ashkenazi sometimes used \"w\")", sephardi: "\"v\" as in \"victory\"", differs: false } },
+  { name: "Zayin", modern: "ז", paleo: "𐤆", translit: "Zayin", sound: "\"z\" as in \"zebra\"", ipa: "z", gematria: 7, word: "זֶרַע", wordTranslit: "zera", wordMeaning: "seed", pictograph: "Weapon / mattock (farm tool)", pictographConfidence: "contested", pictographNote: "Zayin can relate to a weapon or cutting tool, but which specific implement the glyph depicts is not firmly settled.", pron: { modern: "\"z\" as in \"zebra\"", ashkenazi: "\"z\" as in \"zebra\"", sephardi: "\"z\" as in \"zebra\"", differs: false } },
+  { name: "Chet", modern: "ח", paleo: "𐤇", translit: "Chet", sound: "Guttural \"ch\" (back of throat, like Bach)", ipa: "χ", gematria: 8, word: "חַיִּים", wordTranslit: "chayim", wordMeaning: "life", pictograph: "Fence or wall", pictographConfidence: "solid", pictographNote: "The letterform's enclosed shape is commonly read as a fence, wall, or barrier.", pron: { modern: "Velar \"ch\" (back of throat, like German Bach)", ashkenazi: "Velar \"ch\", often softened or merged with kaf's sound", sephardi: "Deeper pharyngeal \"ch\" (further back in throat than Modern), especially in Mizrahi communities", differs: true } },
+  { name: "Tet", modern: "ט", paleo: "𐤈", translit: "Tet", sound: "\"t\" as in \"top\"", ipa: "t", gematria: 9, word: "טוֹב", wordTranslit: "tov", wordMeaning: "good", pictograph: "Basket or coiled snake", pictographConfidence: "contested", pictographNote: "The circular Phoenician shape has been read as a basket, a wheel, or a coiled serpent; no single picture is firmly agreed on.", pron: { modern: "\"t\" as in \"top\"", ashkenazi: "\"t\" as in \"top\" (merged with tav's sound)", sephardi: "Historically a distinct emphatic \"t\" in some communities, though often merged with tav today", differs: false } },
+  { name: "Yod", modern: "י", paleo: "𐤉", translit: "Yod", sound: "\"y\" as in \"yes\"", ipa: "j", gematria: 10, word: "יָד", wordTranslit: "yad", wordMeaning: "hand", pictograph: "Hand or forearm", pictographConfidence: "solid", pictographNote: "Yod is the Hebrew word for hand, and the small angled Phoenician stroke is generally read as a forearm or closed hand.", pron: { modern: "\"y\" as in \"yes\"", ashkenazi: "\"y\" as in \"yes\" (letter name said as \"yud\")", sephardi: "\"y\" as in \"yes\" (letter name said as \"yod\")", differs: false } },
+  { name: "Kaf", modern: "כ", paleo: "𐤊", translit: "Kaf / Chaf", sound: "\"k\" (with dagesh) or guttural \"ch\" (without)", ipa: "k / χ", gematria: 20, word: "כֹּהֵן", wordTranslit: "kohen", wordMeaning: "priest", finalForm: "ך", pictograph: "Open palm of the hand", pictographConfidence: "solid", pictographNote: "Kaf means palm of the hand, and the curved Phoenician glyph is widely read as a cupped or open palm.", pron: { modern: "\"k\" with dagesh, velar \"ch\" without", ashkenazi: "\"k\" with dagesh, velar \"ch\" without (same pattern)", sephardi: "\"k\" with dagesh, velar \"ch\" without (same pattern)", differs: false } },
+  { name: "Lamed", modern: "ל", paleo: "𐤋", translit: "Lamed", sound: "\"l\" as in \"light\"", ipa: "l", gematria: 30, word: "לֵב", wordTranslit: "lev", wordMeaning: "heart", pictograph: "Shepherd's staff or goad", pictographConfidence: "solid", pictographNote: "Lamed relates to teaching and goading, and the tall hooked Phoenician shape is commonly read as a herding staff.", pron: { modern: "\"l\" as in \"light\"", ashkenazi: "\"l\" as in \"light\"", sephardi: "\"l\" as in \"light\"", differs: false } },
+  { name: "Mem", modern: "מ", paleo: "𐤌", translit: "Mem", sound: "\"m\" as in \"mother\"", ipa: "m", gematria: 40, word: "מַיִם", wordTranslit: "mayim", wordMeaning: "water", finalForm: "ם", pictograph: "Water / waves", pictographConfidence: "solid", pictographNote: "Mem is the Hebrew word for water, and the zigzag Phoenician glyph is widely read as a stylized wave pattern.", pron: { modern: "\"m\" as in \"mother\"", ashkenazi: "\"m\" as in \"mother\"", sephardi: "\"m\" as in \"mother\"", differs: false } },
+  { name: "Nun", modern: "נ", paleo: "𐤍", translit: "Nun", sound: "\"n\" as in \"night\"", ipa: "n", gematria: 50, word: "נָבִיא", wordTranslit: "navi", wordMeaning: "prophet", finalForm: "ן", pictograph: "Fish or snake", pictographConfidence: "contested", pictographNote: "Nun is linked to words for fish or serpent in related Semitic languages, though which one the original glyph depicted is debated.", pron: { modern: "\"n\" as in \"night\"", ashkenazi: "\"n\" as in \"night\"", sephardi: "\"n\" as in \"night\"", differs: false } },
+  { name: "Samekh", modern: "ס", paleo: "𐤎", translit: "Samekh", sound: "\"s\" as in \"sun\"", ipa: "s", gematria: 60, word: "סֵפֶר", wordTranslit: "sefer", wordMeaning: "book / scroll", pictograph: "Support post or fish (uncertain)", pictographConfidence: "contested", pictographNote: "Samekh's pictographic origin is one of the least agreed upon; proposals include a post, a fish, or a thorn, without a clear consensus.", pron: { modern: "\"s\" as in \"sun\"", ashkenazi: "\"s\" as in \"sun\"", sephardi: "\"s\" as in \"sun\"", differs: false } },
+  { name: "Ayin", modern: "ע", paleo: "𐤏", translit: "Ayin", sound: "Silent / deep guttural (varies by tradition)", ipa: "ʕ", gematria: 70, word: "עַיִן", wordTranslit: "ayin", wordMeaning: "eye", pictograph: "Eye", pictographConfidence: "solid", pictographNote: "Ayin is the Hebrew word for eye, and the circular Phoenician glyph is widely read as a simple drawing of an eye.", pron: { modern: "Usually silent or a light glottal stop", ashkenazi: "Almost always completely silent", sephardi: "Pharyngeal sound preserved in many Mizrahi communities; silent or glottal in others", differs: true } },
+  { name: "Pe", modern: "פ", paleo: "𐤐", translit: "Pe / Fe", sound: "\"p\" (with dagesh) or \"f\" (without)", ipa: "p / f", gematria: 80, word: "פֶּה", wordTranslit: "peh", wordMeaning: "mouth", finalForm: "ף", pictograph: "Mouth", pictographConfidence: "solid", pictographNote: "Pe is the Hebrew word for mouth, and the curved Phoenician shape is commonly read as an open mouth in profile.", pron: { modern: "\"p\" with dagesh, \"f\" without", ashkenazi: "\"p\" with dagesh, \"f\" without (same pattern)", sephardi: "\"p\" with dagesh, \"f\" without (same pattern)", differs: false } },
+  { name: "Tsadi", modern: "צ", paleo: "𐤑", translit: "Tsadi", sound: "\"ts\" as in \"nuts\"", ipa: "ts", gematria: 90, word: "צֶדֶק", wordTranslit: "tsedek", wordMeaning: "righteousness / justice", finalForm: "ץ", pictograph: "Fish hook (uncertain)", pictographConfidence: "contested", pictographNote: "Tsadi's pictographic source is poorly attested; \"fish hook\" is a common popular claim but not firmly established by paleographers.", pron: { modern: "\"ts\" as in \"nuts\"", ashkenazi: "\"ts\" as in \"nuts\"", sephardi: "\"ts\", though historically may have been closer to \"th\" in \"the\" in some communities", differs: false } },
+  { name: "Qof", modern: "ק", paleo: "𐤒", translit: "Qof", sound: "\"k\" (deeper, back of throat)", ipa: "q", gematria: 100, word: "קוֹל", wordTranslit: "kol", wordMeaning: "voice", pictograph: "Needle's eye or back of the head", pictographConfidence: "contested", pictographNote: "Proposals for Qof's origin vary between a needle's eye, a knot, and the nape of the neck, with no single dominant view.", pron: { modern: "\"k\", merged with kaf's sound", ashkenazi: "\"k\" (letter name said as \"kuf\"), merged with kaf", sephardi: "Historically a deeper uvular \"q\" sound in some communities, often merged with kaf today", differs: false } },
+  { name: "Resh", modern: "ר", paleo: "𐤓", translit: "Resh", sound: "\"r\" (rolled or guttural, varies by tradition)", ipa: "ʁ", gematria: 200, word: "רוּחַ", wordTranslit: "ruach", wordMeaning: "spirit / wind / breath", pictograph: "Head (in profile)", pictographConfidence: "solid", pictographNote: "Resh is related to the Hebrew word for head, and the simple curved Phoenician stroke is widely read as a head in profile.", pron: { modern: "Uvular \"r\" (back of throat, like French r)", ashkenazi: "Uvular trill or tap, similar to Modern", sephardi: "Alveolar trill or tap (rolled, like Spanish r)", differs: true } },
+  { name: "Shin", modern: "ש", paleo: "𐤔", translit: "Shin / Sin", sound: "\"sh\" as in \"shine\" (or \"s\" with left dot)", ipa: "ʃ / s", gematria: 300, word: "שָׁלוֹם", wordTranslit: "shalom", wordMeaning: "peace", pictograph: "Tooth", pictographConfidence: "solid", pictographNote: "Shin relates to the Hebrew word for tooth, and the multi-pronged Phoenician glyph is commonly read as a set of teeth.", pron: { modern: "\"sh\" (right dot) or \"s\" (left dot)", ashkenazi: "\"sh\" (right dot) or \"s\" (left dot), same pattern", sephardi: "\"sh\" (right dot) or \"s\" (left dot), same pattern", differs: false } },
+  { name: "Tav", modern: "ת", paleo: "𐤕", translit: "Tav", sound: "\"t\" as in \"top\"", ipa: "t", gematria: 400, word: "תּוֹרָה", wordTranslit: "torah", wordMeaning: "law / teaching", pictograph: "Mark or crossed sticks", pictographConfidence: "solid", pictographNote: "Tav means mark or sign, and the early Phoenician form is a simple cross or X shape, matching that meaning closely.", pron: { modern: "Always \"t\", with or without dagesh", ashkenazi: "\"t\" with dagesh, but \"s\" without dagesh (the famous Shabbos/Shabbat difference)", sephardi: "Always \"t\", with or without dagesh, same as Modern", differs: true } }
+];
+
+const STORAGE_KEY = 'hebrew-flashcards-progress-standalone';
+
+let state = {
+  index: 0,
+  showBack: false,
+  showGematria: false,
+  showPictograph: false,
+  showPronunciation: false,
+  confirmingReset: false,
+  script: 'modern',
+  theme: 'system',
+  boxes: {},
+  mode: 'learn',
+  sessionQueue: [],
+  sessionPos: 0,
+  correctCount: 0,
+  totalCount: 0
+};
+
+LETTERS.forEach(l => { state.boxes[l.name] = 1; });
+
+function systemPrefersDark() {
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function isDark() {
+  if (state.theme === 'dark') return true;
+  if (state.theme === 'light') return false;
+  return systemPrefersDark();
+}
+
+function applyTheme() {
+  if (state.theme === 'system') {
+    document.documentElement.removeAttribute('data-mode');
+  } else {
+    document.documentElement.setAttribute('data-mode', state.theme);
+  }
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.boxes) state.boxes = { ...state.boxes, ...parsed.boxes };
+      if (parsed.script) state.script = parsed.script;
+      if (parsed.theme) state.theme = parsed.theme;
+    }
+  } catch (err) {}
+  applyTheme();
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ boxes: state.boxes, script: state.script, theme: state.theme }));
+  } catch (err) {}
+}
+
+function buildSessionQueue() {
+  let weighted = [];
+  LETTERS.forEach(l => {
+    const box = state.boxes[l.name] || 1;
+    const weight = box === 1 ? 4 : box === 2 ? 2 : 1;
+    for (let i = 0; i < weight; i++) weighted.push(l.name);
+  });
+  for (let i = weighted.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [weighted[i], weighted[j]] = [weighted[j], weighted[i]];
+  }
+  state.sessionQueue = weighted.slice(0, 20);
+  state.sessionPos = 0;
+}
+
+function getLetterByName(name) {
+  return LETTERS.find(l => l.name === name);
+}
+
+function glyphFor(l) {
+  if (state.script === 'paleo') return l.paleo;
+  if (state.script === 'ancient') return l.modern;
+  return l.modern;
+}
+
+function finalGlyphFor(l) {
+  if (!l.finalForm || state.script === 'paleo') return null;
+  return l.finalForm;
+}
+
+function fontFamilyFor() {
+  return state.script === 'ancient' ? "'HerodianIsaiah', 'Times New Roman', serif" : "'Times New Roman', serif";
+}
+
+function render() {
+  const root = document.getElementById('app-root');
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.innerHTML = isDark() ? '&#9728;' : '&#9789;';
+
+  const mastered = Object.values(state.boxes).filter(b => b >= 3).length;
+  const learning = Object.values(state.boxes).filter(b => b === 2).length;
+  const newCount = Object.values(state.boxes).filter(b => b === 1).length;
+
+  let html = '';
+
+  html += '<div style="display:flex; gap:8px; margin-bottom:1rem;">';
+  html += tabButton('learn', 'Browse all letters');
+  html += tabButton('drill', 'Practice session');
+  html += '</div>';
+
+  html += '<div style="display:flex; gap:6px; margin-bottom:1.5rem; background:var(--surface-1); border-radius:var(--radius); padding:3px;">';
+  html += scriptOption('modern', 'Modern');
+  html += scriptOption('ancient', 'Ancient');
+  html += scriptOption('paleo', 'Paleo-Hebrew');
+  html += '</div>';
+
+  html += '<div style="display:flex; gap:12px; margin-bottom:0.75rem;">';
+  html += metricCard('New', newCount);
+  html += metricCard('Learning', learning);
+  html += metricCard('Mastered', mastered);
+  html += '</div>';
+
+  html += '<div style="display:flex; justify-content:flex-end; margin-bottom:1.5rem;">';
+  if (state.confirmingReset) {
+    html += `<span style="font-size:12px; color:var(--text-secondary); margin-right:8px; align-self:center;">Reset all progress?</span>`;
+    html += `<button id="reset-cancel" style="font-size:12px; padding:5px 10px; margin-right:6px;">Cancel</button>`;
+    html += `<button id="reset-confirm" style="font-size:12px; padding:5px 10px; border-color:var(--warning-text); color:var(--warning-text);">Reset</button>`;
+  } else {
+    html += `<button id="reset-progress" style="font-size:12px; padding:5px 10px; color:var(--text-secondary);">Reset progress</button>`;
+  }
+  html += '</div>';
+
+  html += state.mode === 'learn' ? renderBrowse() : renderDrill();
+
+  root.innerHTML = html;
+  attachHandlers();
+}
+
+function tabButton(mode, label) {
+  const active = state.mode === mode;
+  return `<button data-tab="${mode}" style="flex:1; padding:10px; ${active ? 'background:var(--surface-1); border-color:var(--border-strong); font-weight:600;' : ''}">${label}</button>`;
+}
+
+function scriptOption(script, label) {
+  const active = state.script === script;
+  return `<button data-script="${script}" style="flex:1; padding:8px 4px; font-size:12px; border:none; border-radius:6px; background:${active ? 'var(--surface-2)' : 'transparent'}; font-weight:${active ? 600 : 400}; color:${active ? 'var(--text-primary)' : 'var(--text-secondary)'};">${label}</button>`;
+}
+
+function metricCard(label, value) {
+  return `<div style="flex:1; background:var(--surface-1); border-radius:var(--radius); padding:0.75rem 1rem; text-align:center;">
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:4px;">${label}</div>
+    <div style="font-size:22px; font-weight:600;">${value}</div>
+  </div>`;
+}
+
+function pronunciationBlock(l) {
+  let html = `<div style="margin-top:10px; padding-top:10px; border-top:0.5px solid var(--border);">`;
+  html += `<div style="font-size:13px; font-weight:600; margin-bottom:6px;">Pronunciation across traditions</div>`;
+  if (!l.pron.differs) {
+    html += `<div style="font-size:12px; color:var(--text-muted); line-height:1.5;">Pronounced essentially the same across Modern Israeli, Ashkenazi, and Sephardi traditions.</div>`;
+  } else {
+    html += `<div style="display:flex; flex-direction:column; gap:6px;">`;
+    html += `<div style="font-size:12px;"><span style="color:var(--text-secondary); font-weight:600;">Modern Israeli:</span> <span style="color:var(--text-muted);">${l.pron.modern}</span></div>`;
+    html += `<div style="font-size:12px;"><span style="color:var(--text-secondary); font-weight:600;">Ashkenazi:</span> <span style="color:var(--text-muted);">${l.pron.ashkenazi}</span></div>`;
+    html += `<div style="font-size:12px;"><span style="color:var(--text-secondary); font-weight:600;">Sephardi:</span> <span style="color:var(--text-muted);">${l.pron.sephardi}</span></div>`;
+    html += `</div>`;
+  }
+  return html + `</div>`;
+}
+
+function renderBrowse() {
+  const l = LETTERS[state.index];
+  const box = state.boxes[l.name];
+  const boxLabel = box === 1 ? 'New' : box === 2 ? 'Learning' : 'Mastered';
+  const boxColor = box === 1 ? 'var(--text-secondary)' : box === 2 ? 'var(--warning-text)' : 'var(--success-text)';
+  const glyph = glyphFor(l);
+  const finalGlyph = finalGlyphFor(l);
+  const isPaleo = state.script === 'paleo';
+
+  let html = '<div style="display:flex; flex-direction:column; align-items:center;">';
+  html += `<div style="font-size:13px; color:var(--text-secondary); margin-bottom:0.75rem;">Letter ${state.index + 1} of ${LETTERS.length} &middot; <span style="color:${boxColor};">${boxLabel}</span></div>`;
+  html += `<div id="flip-card" style="width:100%; min-height:280px; background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; text-align:center;">`;
+
+  if (!state.showBack) {
+    html += `<div style="font-size:96px; line-height:1; margin-bottom:0.5rem; font-family:${fontFamilyFor()};">${glyph}</div>`;
+    if (finalGlyph) {
+      html += `<div style="font-size:13px; color:var(--text-secondary);">Final form: <span style="font-size:28px; vertical-align:middle; margin-left:6px;">${finalGlyph}</span></div>`;
+    }
+    if (isPaleo) {
+      html += `<div style="font-size:12px; color:var(--text-muted); margin-top:8px;">Paleo-Hebrew (Phoenician-derived script)</div>`;
+    }
+    if (state.script === 'ancient') {
+      html += `<div style="font-size:12px; color:var(--text-muted); margin-top:8px;">Herodian-era square script, Great Isaiah Scroll, Qumran (c. 2nd century BCE)</div>`;
+    }
+    html += `<div style="font-size:13px; color:var(--text-muted); margin-top:1rem;">Tap to reveal name and sound</div>`;
+  } else {
+    html += `<div style="font-size:48px; margin-bottom:0.75rem; font-family:${fontFamilyFor()};">${glyph}</div>`;
+    html += `<div style="font-size:24px; font-weight:600; margin-bottom:4px;">${l.name}</div>`;
+    html += `<div style="font-size:14px; color:var(--text-secondary); margin-bottom:1rem;">${l.translit}</div>`;
+    html += `<div style="width:100%; border-top:0.5px solid var(--border); padding-top:1rem; text-align:left;">`;
+    html += `<div style="font-size:13px; color:var(--text-secondary); margin-bottom:6px;">Sound: ${l.sound}</div>`;
+    html += `<div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">IPA: <span style="font-family:monospace;">${l.ipa}</span></div>`;
+    html += `<div style="background:var(--surface-1); border-radius:var(--radius); padding:10px 12px; margin-top:8px;">`;
+    html += `<div style="display:flex; align-items:baseline; gap:10px;"><span style="font-size:20px; font-family:'Times New Roman', serif;">${l.word}</span><span style="font-size:13px; color:var(--text-secondary);">${l.wordTranslit}</span></div>`;
+    html += `<div style="font-size:13px; color:var(--text-muted); margin-top:2px;">${l.wordMeaning}</div>`;
+    html += `</div>`;
+    if (state.showGematria) {
+      html += `<div style="font-size:13px; color:var(--text-secondary); margin-top:10px;">Gematria value: <span style="font-weight:600; color:var(--text-primary);">${l.gematria}</span></div>`;
+    }
+    if (state.showPictograph) {
+      const confColor = l.pictographConfidence === 'solid' ? 'var(--success-text)' : 'var(--warning-text)';
+      const confLabel = l.pictographConfidence === 'solid' ? 'Well attested' : 'Debated origin';
+      html += `<div style="margin-top:10px; padding-top:10px; border-top:0.5px solid var(--border);">`;
+      html += `<div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">`;
+      html += `<span style="font-size:13px; font-weight:600;">Pictograph: ${l.pictograph}</span>`;
+      html += `<span style="font-size:11px; color:${confColor};">${confLabel}</span>`;
+      html += `</div>`;
+      html += `<div style="font-size:12px; color:var(--text-muted); line-height:1.5;">${l.pictographNote}</div>`;
+      html += `</div>`;
+    }
+    if (state.showPronunciation) {
+      html += pronunciationBlock(l);
+    }
+    html += `</div>`;
+  }
+  html += `</div>`;
+
+  html += `<div style="display:flex; gap:6px; margin-top:1.25rem; width:100%;">`;
+  html += `<button id="prev-btn" style="flex:1;">&larr;</button>`;
+  html += `<button id="gematria-toggle" style="flex:1; font-size:11px; padding:8px 2px; ${state.showGematria ? 'background:var(--surface-1);' : ''}">Gematria</button>`;
+  html += `<button id="pictograph-toggle" style="flex:1; font-size:11px; padding:8px 2px; ${state.showPictograph ? 'background:var(--surface-1);' : ''}">Origin</button>`;
+  html += `<button id="pronunciation-toggle" style="flex:1; font-size:11px; padding:8px 2px; ${state.showPronunciation ? 'background:var(--surface-1);' : ''}">Sounds</button>`;
+  html += `<button id="next-btn" style="flex:1;">&rarr;</button>`;
+  html += `</div>`;
+  html += '</div>';
+  return html;
+}
+
+function renderDrill() {
+  if (state.sessionQueue.length === 0) buildSessionQueue();
+  if (state.sessionPos >= state.sessionQueue.length) {
+    const pct = state.totalCount > 0 ? Math.round((state.correctCount / state.totalCount) * 100) : 0;
+    return `<div style="display:flex; flex-direction:column; align-items:center; padding:2rem 0;">
+      <div style="font-size:18px; font-weight:600; margin-bottom:8px;">Session complete</div>
+      <div style="font-size:14px; color:var(--text-secondary); margin-bottom:1.5rem;">${state.correctCount} of ${state.totalCount} correct (${pct}%)</div>
+      <button id="restart-drill" style="padding:10px 20px;">Start new session</button>
+    </div>`;
+  }
+
+  const name = state.sessionQueue[state.sessionPos];
+  const l = getLetterByName(name);
+  const glyph = glyphFor(l);
+
+  let html = '<div style="display:flex; flex-direction:column; align-items:center;">';
+  html += `<div style="font-size:13px; color:var(--text-secondary); margin-bottom:0.75rem;">Card ${state.sessionPos + 1} of ${state.sessionQueue.length}</div>`;
+  html += `<div style="width:100%; min-height:240px; background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">`;
+  html += `<div style="font-size:96px; line-height:1; margin-bottom:0.5rem; font-family:${fontFamilyFor()};">${glyph}</div>`;
+
+  if (!state.showBack) {
+    html += `<div style="font-size:13px; color:var(--text-muted); margin-top:1rem;">What is this letter's name and sound?</div>`;
+  } else {
+    html += `<div style="width:100%; border-top:0.5px solid var(--border); margin-top:1rem; padding-top:1rem;">
+      <div style="font-size:22px; font-weight:600;">${l.name}</div>
+      <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">${l.sound}</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Pictograph: ${l.pictograph}</div>
+    </div>`;
+  }
+  html += `</div>`;
+
+  if (!state.showBack) {
+    html += `<button id="reveal-btn" style="margin-top:1.25rem; width:100%; padding:12px;">Show answer</button>`;
+  } else {
+    html += `<div style="display:flex; gap:10px; margin-top:1.25rem; width:100%;">
+      <button id="wrong-btn" style="flex:1; padding:12px;">Didn't know it</button>
+      <button id="right-btn" style="flex:1; padding:12px;">Knew it</button>
+    </div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function attachHandlers() {
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) themeToggle.onclick = () => {
+    state.theme = isDark() ? 'light' : 'dark';
+    applyTheme();
+    saveProgress();
+    render();
+  };
+
+  const resetProgressBtn = document.getElementById('reset-progress');
+  if (resetProgressBtn) resetProgressBtn.addEventListener('click', () => {
+    state.confirmingReset = true;
+    render();
+  });
+
+  const resetCancelBtn = document.getElementById('reset-cancel');
+  if (resetCancelBtn) resetCancelBtn.addEventListener('click', () => {
+    state.confirmingReset = false;
+    render();
+  });
+
+  const resetConfirmBtn = document.getElementById('reset-confirm');
+  if (resetConfirmBtn) resetConfirmBtn.addEventListener('click', () => {
+    LETTERS.forEach(l => { state.boxes[l.name] = 1; });
+    state.confirmingReset = false;
+    saveProgress();
+    render();
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.getAttribute('data-tab');
+      state.showBack = false;
+      if (state.mode === 'drill') buildSessionQueue();
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-script]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.script = btn.getAttribute('data-script');
+      saveProgress();
+      render();
+    });
+  });
+
+  const flipCard = document.getElementById('flip-card');
+  if (flipCard) flipCard.addEventListener('click', () => {
+    state.showBack = !state.showBack;
+    render();
+  });
+
+  const prevBtn = document.getElementById('prev-btn');
+  if (prevBtn) prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.index = (state.index - 1 + LETTERS.length) % LETTERS.length;
+    state.showBack = false;
+    render();
+  });
+
+  const nextBtn = document.getElementById('next-btn');
+  if (nextBtn) nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.index = (state.index + 1) % LETTERS.length;
+    state.showBack = false;
+    render();
+  });
+
+  const gematriaToggle = document.getElementById('gematria-toggle');
+  if (gematriaToggle) gematriaToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.showGematria = !state.showGematria;
+    render();
+  });
+
+  const pictographToggle = document.getElementById('pictograph-toggle');
+  if (pictographToggle) pictographToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.showPictograph = !state.showPictograph;
+    render();
+  });
+
+  const pronunciationToggle = document.getElementById('pronunciation-toggle');
+  if (pronunciationToggle) pronunciationToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.showPronunciation = !state.showPronunciation;
+    render();
+  });
+
+  const revealBtn = document.getElementById('reveal-btn');
+  if (revealBtn) revealBtn.addEventListener('click', () => {
+    state.showBack = true;
+    render();
+  });
+
+  const rightBtn = document.getElementById('right-btn');
+  if (rightBtn) rightBtn.addEventListener('click', () => {
+    const name = state.sessionQueue[state.sessionPos];
+    state.boxes[name] = Math.min((state.boxes[name] || 1) + 1, 3);
+    state.correctCount++;
+    state.totalCount++;
+    state.sessionPos++;
+    state.showBack = false;
+    saveProgress();
+    render();
+  });
+
+  const wrongBtn = document.getElementById('wrong-btn');
+  if (wrongBtn) wrongBtn.addEventListener('click', () => {
+    const name = state.sessionQueue[state.sessionPos];
+    state.boxes[name] = 1;
+    state.totalCount++;
+    state.sessionPos++;
+    state.showBack = false;
+    saveProgress();
+    render();
+  });
+
+  const restartBtn = document.getElementById('restart-drill');
+  if (restartBtn) restartBtn.addEventListener('click', () => {
+    state.correctCount = 0;
+    state.totalCount = 0;
+    buildSessionQueue();
+    state.showBack = false;
+    render();
+  });
+}
+
+loadProgress();
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
